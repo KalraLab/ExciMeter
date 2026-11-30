@@ -68,7 +68,7 @@ def _download_structure(source, identifier):
         accession = accession_match.group(1)
         metadata_request = Request(
             f"https://alphafold.ebi.ac.uk/api/prediction/{quote(accession)}",
-            headers={"User-Agent": "Plexcal/1.0"},
+            headers={"User-Agent": "ExciMeter/1.0"},
         )
         with urlopen(metadata_request, timeout=30) as response:
             metadata = json.loads(response.read(1024 * 1024))
@@ -112,7 +112,7 @@ def _download_structure(source, identifier):
         raise ValueError("Choose upload, RCSB PDB ID, or AlphaFold structure ID.")
 
     structure_request = Request(
-        structure_url, headers={"User-Agent": "Plexcal/1.0"}
+        structure_url, headers={"User-Agent": "ExciMeter/1.0"}
     )
     with urlopen(structure_request, timeout=60) as response:
         pdb_bytes = response.read(MAX_STRUCTURE_UPLOAD_BYTES + 1)
@@ -129,7 +129,7 @@ def _request_json(url, payload=None):
     request_data = (
         json.dumps(payload).encode("utf-8") if payload is not None else None
     )
-    headers = {"User-Agent": "Plexcal/1.0", "Accept": "application/json"}
+    headers = {"User-Agent": "ExciMeter/1.0", "Accept": "application/json"}
     if request_data is not None:
         headers["Content-Type"] = "application/json"
     request = Request(url, data=request_data, headers=headers)
@@ -610,7 +610,7 @@ def main():
 
     handler = partial(PDBRequestHandler, directory=str(STATIC_ROOT))
     server = ThreadingHTTPServer((args.host, args.port), handler)
-    print(f"Serving Plexcal structure analysis at http://{args.host}:{args.port}")
+    print(f"Serving ExciMeter structure analysis at http://{args.host}:{args.port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

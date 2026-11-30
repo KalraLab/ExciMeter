@@ -1,8 +1,8 @@
 
 cff-version: 1.2.0
-message: "If you use Plexcal, please cite this software using the metadata below."
+message: "If you use ExciMeter, please cite this software using the metadata below."
 
-title: "Plexcal: Structure-Aware Estimation of Photoexcitation Energy-Transfer Diffusion Lengths"
+title: "ExciMeter: Structure-Aware Estimation of Photoexcitation Energy-Transfer Diffusion Lengths"
 type: software
 version: 0.1.4
 date-released: 2026-11-16
@@ -24,11 +24,11 @@ authors:
     affiliation: "Centre for Biomedical Engineering, Indian Institute of Technology Delhi, New Delhi, India; Amar Nath and Shashi Khosla School of Information Technology, Indian Institute of Technology Delhi, New Delhi, India; Department of Biomedical Engineering, All India Institute of Medical Sciences, New Delhi, India"
     email: "aaratkalra@iitd.ac.in"
 
-repository-code: "https://github.com/KalraLab/PLEXCAL"
+repository-code: "https://github.com/KalraLab/ExciMeter"
 license: "PolyForm-Noncommercial-1.0.0"
 
 keywords:
-  - Plexcal
+  - ExciMeter
   - FRET
   - Dexter energy transfer
   - protein structure
@@ -38,7 +38,7 @@ keywords:
   - computational biophysics
 
 abstract: >-
-  Plexcal is a structure-aware scientific software tool for estimating
+  ExciMeter is a structure-aware scientific software tool for estimating
   photoexcitation energy-transfer diffusion lengths from protein structures
   using implemented Förster resonance energy transfer (FRET) and Dexter
   energy transfer (DET) models. The software supports structure visualization,

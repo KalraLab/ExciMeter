@@ -1,4 +1,4 @@
-# Plexcal: Theory, Methods and Parameter Provenance
+# ExciMeter: Theory, Methods and Parameter Provenance
 
 **Dhanumjaya Reddy Bhavanam¹, Kushal Singh Rawat¹, Aarat P. Kalra¹˒²˒³***
 
@@ -16,13 +16,13 @@
 
 ## Abstract
 
-Plexcal is a software tool that estimates how far electronic excitation can migrate through the aromatic amino acids of a protein structure. From a structure in PDB format it locates tryptophan, tyrosine and phenylalanine residues, calculates pairwise electronic couplings and transfer rates for singlet (Förster-type) and triplet (Dexter-type) transfer, and runs 10,000 incoherent kinetic Monte Carlo trajectories in which an excitation hops between residues until it decays. The reported diffusion length is the mean straight-line distance between the residue where an excitation starts and the residue where it ends. The model follows the kinetic-hopping framework developed by Kalra and co-workers for microtubules and other cytoskeletal polymers. This document sets out the theory, the equations and constants as implemented, their relation to the published literature, and the limits on how the outputs should be interpreted. The outputs are model estimates, not measurements.
+ExciMeter is a software tool that estimates how far electronic excitation can migrate through the aromatic amino acids of a protein structure. From a structure in PDB format it locates tryptophan, tyrosine and phenylalanine residues, calculates pairwise electronic couplings and transfer rates for singlet (Förster-type) and triplet (Dexter-type) transfer, and runs 10,000 incoherent kinetic Monte Carlo trajectories in which an excitation hops between residues until it decays. The reported diffusion length is the mean straight-line distance between the residue where an excitation starts and the residue where it ends. The model follows the kinetic-hopping framework developed by Kalra and co-workers for microtubules and other cytoskeletal polymers. This document sets out the theory, the equations and constants as implemented, their relation to the published literature, and the limits on how the outputs should be interpreted. The outputs are model estimates, not measurements.
 
 ## 1. Introduction
 
 Tryptophan, tyrosine and phenylalanine absorb ultraviolet light, and an excitation created on one of these side chains can transfer to a neighbouring one. Transfer of this kind between aromatic residues has been recognised in proteins since the 1950s \[1,2\]. When aromatic residues are arranged in a regular polymeric lattice, as in microtubules, repeated transfer events can carry an excitation farther than the extent of a single protein subunit \[4\]. Whether a particular structure supports such migration depends on the separations, orientations and photophysical properties of its aromatic residues, and the first two can be read from atomic coordinates.
 
-Plexcal applies this approach to any protein structure supplied as coordinates. A structure can be uploaded as a PDB file or retrieved from the RCSB Protein Data Bank or the AlphaFold Protein Structure Database, and it is displayed with the Mol\* viewer. Two transfer mechanisms are implemented: singlet transfer in the point-dipole approximation, labelled FRET, and triplet transfer through exchange coupling, labelled DET. For each mechanism Plexcal reports a modelled diffusion length, the number of residue pairs whose coupling exceeds a fixed threshold, and the fraction of all pairs that this number represents. The tool is intended for comparing many structures under one consistent model. It is not a quantum-chemical calculation for any individual structure.
+ExciMeter applies this approach to any protein structure supplied as coordinates. A structure can be uploaded as a PDB file or retrieved from the RCSB Protein Data Bank or the AlphaFold Protein Structure Database, and it is displayed with the Mol\* viewer. Two transfer mechanisms are implemented: singlet transfer in the point-dipole approximation, labelled FRET, and triplet transfer through exchange coupling, labelled DET. For each mechanism ExciMeter reports a modelled diffusion length, the number of residue pairs whose coupling exceeds a fixed threshold, and the fraction of all pairs that this number represents. The tool is intended for comparing many structures under one consistent model. It is not a quantum-chemical calculation for any individual structure.
 
 This document describes release 0.1.0. Equations and constants are given as they are implemented. Where a corresponding published value differs from the implemented one, the difference is stated in Section 5.
 
@@ -38,9 +38,9 @@ Kalra and co-workers measured tryptophan fluorescence lifetimes of tubulin and m
 
 Kakati, Karmakar and Kalra extended the approach to triplet states. They computed Dexter transfer rates in microtubules, actin filaments and vimentin filaments and found that interaromatic couplings are mostly weaker than 10⁻³ eV, which limits triplet diffusion lengths to 6.1, 0.5 and 1.0 Å, respectively. Repeated FRET gave singlet diffusion lengths of 12.4 Å in actin filaments and about 8.6 Å in microtubules and vimentin, so singlet migration dominates in these polymers \[6\]. Varshney and Kalra, in a preprint, used kinetic Monte Carlo on idealised one-, two- and three-dimensional lattices of aromatic residues and reported a maximum singlet diffusion length of about 14 nm, reached in tyrosine face-centred cubic lattices at optimal spacing and orientation in a hydrophobic environment \[7\]. Earlier theoretical treatments of excitonic transport in tubulin aromatic networks are given in \[8,9\].
 
-### 2.3 Position of Plexcal
+### 2.3 Position of ExciMeter
 
-These studies used purpose-built structures and parameter sets for particular polymers. Plexcal adopts the same model class, incoherent hopping with rates obtained from a golden-rule coupling expression and a competing decay channel \[4,6\], and applies it to any structure with a fixed parameter set. Values from Plexcal are therefore comparable between structures processed with the same release. They are not expected to reproduce the published numbers for a given polymer exactly, because the published calculations used different structure preparation (for example, molecular-dynamics ensembles and quantum-chemically computed transition dipoles in \[4\]) and different parameters.
+These studies used purpose-built structures and parameter sets for particular polymers. ExciMeter adopts the same model class, incoherent hopping with rates obtained from a golden-rule coupling expression and a competing decay channel \[4,6\], and applies it to any structure with a fixed parameter set. Values from ExciMeter are therefore comparable between structures processed with the same release. They are not expected to reproduce the published numbers for a given polymer exactly, because the published calculations used different structure preparation (for example, molecular-dynamics ensembles and quantum-chemically computed transition dipoles in \[4\]) and different parameters.
 
 ## 3. Theory
 
@@ -96,9 +96,9 @@ and the probability that it decays is k\_dec,i divided by the same sum. Decay en
 
 ### 3.5 Kinetic Monte Carlo and the diffusion length
 
-In a kinetic Monte Carlo scheme the next event is chosen at random with probabilities proportional to the rates, and the event is executed \[4,16,17\]. Because the competing processes are memoryless, the sequence of sites visited, and therefore the final site, has the distribution given by Eq. 6 whether or not waiting times are sampled. Plexcal does not sample waiting times and does not report time-resolved quantities.
+In a kinetic Monte Carlo scheme the next event is chosen at random with probabilities proportional to the rates, and the event is executed \[4,16,17\]. Because the competing processes are memoryless, the sequence of sites visited, and therefore the final site, has the distribution given by Eq. 6 whether or not waiting times are sampled. ExciMeter does not sample waiting times and does not report time-resolved quantities.
 
-For N trajectories, with r₀,i the position of the starting site and r\_f,i the position of the site at which trajectory i ends, the diffusion length reported by Plexcal is
+For N trajectories, with r₀,i the position of the starting site and r\_f,i the position of the site at which trajectory i ends, the diffusion length reported by ExciMeter is
 
 $$
 L_{D}=\frac{1}{N}\sum_{i=1}^{N}\left\lVert \mathbf r_{f,i}-\mathbf r_{0,i}\right\rVert\qquad(7)
@@ -108,13 +108,13 @@ This is a mean endpoint displacement. It is not the accumulated path length, and
 
 ### 3.6 Coupling-threshold descriptor
 
-For each unordered pair of sites Plexcal records whether the magnitude of the coupling exceeds 53.052 cm⁻¹. With nₛ sites there are nₛ(nₛ − 1)/2 pairs. The reported pair count is the number of pairs above the threshold, and the pair fraction is that number divided by the total. The quantity describes how many pairs are strongly coupled. The kinetic Monte Carlo model is incoherent and does not calculate coherence, delocalised excitonic states or superradiance, so a pair above the threshold is not evidence that the pair is quantum coherent. The software and the web interface use the labels "coherent pairs" and "coherent pair fraction" for these two outputs; they should be read as pairs above the coupling threshold.
+For each unordered pair of sites ExciMeter records whether the magnitude of the coupling exceeds 53.052 cm⁻¹. With nₛ sites there are nₛ(nₛ − 1)/2 pairs. The reported pair count is the number of pairs above the threshold, and the pair fraction is that number divided by the total. The quantity describes how many pairs are strongly coupled. The kinetic Monte Carlo model is incoherent and does not calculate coherence, delocalised excitonic states or superradiance, so a pair above the threshold is not evidence that the pair is quantum coherent. The software and the web interface use the labels "coherent pairs" and "coherent pair fraction" for these two outputs; they should be read as pairs above the coupling threshold.
 
 ## 4. Implementation
 
 ### 4.1 Input structures
 
-Plexcal reads fixed-column PDB records. Structures can be uploaded, or fetched by identifier from the RCSB PDB \[19,20\] or the AlphaFold Protein Structure Database \[21,22\]. Only the first model of a multi-model file is read, and reading stops at the first ENDMDL or END record. ATOM and HETATM records are both used. A PDB file contains coordinates only; it does not carry excited-state energies, transition densities or spectra, which is why these enter as fixed parameters.
+ExciMeter reads fixed-column PDB records. Structures can be uploaded, or fetched by identifier from the RCSB PDB \[19,20\] or the AlphaFold Protein Structure Database \[21,22\]. Only the first model of a multi-model file is read, and reading stops at the first ENDMDL or END record. ATOM and HETATM records are both used. A PDB file contains coordinates only; it does not carry excited-state energies, transition densities or spectra, which is why these enter as fixed parameters.
 
 ### 4.2 Sites and distances
 
@@ -208,7 +208,7 @@ Spectral overlap integrals Jᵢⱼ (rows are donors, columns are acceptors):
 | TYR | 9.2550 × 10⁻⁴ | 4.7933 × 10⁻⁴ | 1.8891 × 10⁻⁵ |
 | PHE | 3.9 × 10⁻³ | 4.3 × 10⁻³ | 6.1123 × 10⁻⁴ |
 
-The entries are used with Eq. 9 so that the rate is in s⁻¹, which corresponds to the overlap on a wavenumber scale in cm as defined in Eq. 2. Overlap integrals depend on the spectra, the normalisation and the spectral window used to compute them. Table S11 of \[4\] lists J for tryptophan and tyrosine in units of 10⁻⁶ cm: Trp→Trp 7.53, Tyr→Tyr 16.15, Trp→Tyr 5.63 and Tyr→Trp 30.52. The Plexcal values are not identical to these and should not be assumed to reproduce them.
+The entries are used with Eq. 9 so that the rate is in s⁻¹, which corresponds to the overlap on a wavenumber scale in cm as defined in Eq. 2. Overlap integrals depend on the spectra, the normalisation and the spectral window used to compute them. Table S11 of \[4\] lists J for tryptophan and tyrosine in units of 10⁻⁶ cm: Trp→Trp 7.53, Tyr→Tyr 16.15, Trp→Tyr 5.63 and Tyr→Trp 30.52. The ExciMeter values are not identical to these and should not be assumed to reproduce them.
 
 ### 5.3 DET parameters
 
@@ -230,14 +230,14 @@ The Supporting Information of \[6\] tabulates Dexter and FRET spectral overlap i
 4. **Site definition.** The site position is the mean of all atoms of the residue, not the centre of the aromatic ring. The two points differ by a distance that is not negligible compared with the nearest-neighbour separations between aromatic residues.
 5. **Chain handling.** Residues are grouped by name and number only. In a structure with several chains, residues of the same type and number in different chains are merged into one site, and alternate locations and insertion codes are not distinguished. Results for multi-chain assemblies should be interpreted with this in mind.
 6. **Orientation.** The ring normal is used as the orientation vector in Eq. 4. The π→π\* transition dipoles of the aromatic side chains lie approximately in the ring plane, so the normal is a geometric descriptor of the ring and not the direction of a transition dipole. The factor κ obtained here is therefore a proxy and not the orientation factor of the actual transitions, which \[4\] obtained from quantum-chemical transition dipoles.
-7. **Point-dipole approximation.** Eq. 3 is not accurate when the separation is comparable to the size of the chromophores. The Förster-only simulations in \[4\] gave diffusion lengths of 1.11 and 1.54 nm against 6.6 nm measured, and the authors attributed part of the difference to short-range interactions. The FRET module of Plexcal does not include such contributions.
+7. **Point-dipole approximation.** Eq. 3 is not accurate when the separation is comparable to the size of the chromophores. The Förster-only simulations in \[4\] gave diffusion lengths of 1.11 and 1.54 nm against 6.6 nm measured, and the authors attributed part of the difference to short-range interactions. The FRET module of ExciMeter does not include such contributions.
 8. **Medium.** A single refractive index and a single set of lifetimes and overlap integrals are used for every residue and structure. Local dielectric heterogeneity and energetic disorder are not represented.
 9. **Screening in the pair count.** In the FRET module the screening factor n⁻² is applied through Eq. 9 and not to the coupling used for the threshold count, whereas in the DET module it is part of the coupling in Eq. 10. The pair counts of the two modules are therefore not defined on the same footing.
-10. **Predicted structures.** For AlphaFold models the side-chain coordinates are predictions. Plexcal does not weight residues by model confidence.
+10. **Predicted structures.** For AlphaFold models the side-chain coordinates are predictions. ExciMeter does not weight residues by model confidence.
 
 ## 7. Reproducibility and availability
 
-The calculation is stochastic. With N = 10,000 the standard error of L\_D is s/√N, where s is the standard deviation of the displacement distribution. Plexcal reports the mean only, so the spread between runs can be estimated by repeating a calculation with different seeds. To make a result reproducible, record the structure identifier or file checksum, the source and retrieval date, the Plexcal version and the random seed.
+The calculation is stochastic. With N = 10,000 the standard error of L\_D is s/√N, where s is the standard deviation of the displacement distribution. ExciMeter reports the mean only, so the spread between runs can be estimated by repeating a calculation with different seeds. To make a result reproducible, record the structure identifier or file checksum, the source and retrieval date, the ExciMeter version and the random seed.
 
 The reference implementations are two Python modules, `calculate_fret_diffusion_lengths.py` and `calculate_det_diffusion_lengths.py`. They require Python 3 with NumPy \[24\] and SciPy \[25\] and are run from the command line, for example `python calculate_fret_diffusion_lengths.py structure.pdb --seed 42`. Each returns the diffusion length in ångströms, the total number of pairs, the number of pairs above the threshold and their fraction.
 

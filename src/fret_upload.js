@@ -464,7 +464,7 @@ function clearAnalysis() {
         chart.nextElementSibling?.remove();
     }
     try {
-        sessionStorage.removeItem("plexcalLatestAnalysis");
+        sessionStorage.removeItem("ExciMeterLatestAnalysis");
     } catch (error) {
         console.warn("Could not clear saved analysis results.", error);
     }
@@ -748,12 +748,12 @@ function calculationFailureMessage(payload, status) {
         ].filter(([, error]) => typeof error === "string" && error.trim());
         const errorDetails = methodErrors.map(([, error]) => error);
         if (errorDetails.some((error) => /aromatic|TRP|TYR|PHE|coordinates/i.test(error))) {
-            return "Plexcal couldn't identify supported aromatic rings (TRP, TYR, or PHE) with the atom coordinates needed for this structure. Check that the structure file contains complete aromatic-residue coordinates, or try another structure.";
+            return "ExciMeter couldn't identify supported aromatic rings (TRP, TYR, or PHE) with the atom coordinates needed for this structure. Check that the structure file contains complete aromatic-residue coordinates, or try another structure.";
         }
         if (methodErrors.length) {
-            return `Plexcal could not calculate ${methodErrors.map(([method]) => method).join(" and ")} for this structure. ${errorDetails.join(" ")}`;
+            return `ExciMeter could not calculate ${methodErrors.map(([method]) => method).join(" and ")} for this structure. ${errorDetails.join(" ")}`;
         }
-        return "Plexcal could not calculate FRET and DET for this structure. Check that the structure file contains valid aromatic-residue coordinates, then try again.";
+        return "ExciMeter could not calculate FRET and DET for this structure. Check that the structure file contains valid aromatic-residue coordinates, then try again.";
     }
     return payload.error || `Calculation failed with HTTP ${status}.`;
 }

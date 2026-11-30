@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plexcal — structure-resolved excitation energy transfer
+   ExciMeter — structure-resolved excitation energy transfer
    Concept: a measuring instrument and its plates. Ruled lines instead of
    cards, small hard radii, an ångström ruler, and one signature motif:
    excitation hopping between aromatic rings (placeholder + loader).
@@ -107,8 +107,8 @@ a { color: var(--teal); text-underline-offset: 3px; }
     opacity: 0.55;
 }
 
-.top-bar .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
-.brand-mark { width: 34px; height: 20px; flex: none; }
+.top-bar .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 46px; height: 46px; flex: none; object-fit: contain; }
 .brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 
 .top-nav { display: flex; gap: 26px; }
@@ -597,7 +597,7 @@ main {
 .pct-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--fret), var(--det)); }
 
 /* ==========================================================
-   PLEXCAL — QUANTUM BIOENGINEERING LAB / TEAM SECTION
+   ExciMeter — QUANTUM BIOENGINEERING LAB / TEAM SECTION
    Matches the existing main content frame and visual system
    ========================================================== */
 
@@ -924,7 +924,9 @@ main {
     color: var(--muted);
     font-size: 13.5px;
 }
-.page-footer span:first-child { color: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+.footer-brand span { color: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.footer-logo { width: 54px; height: 54px; flex: none; object-fit: contain; }
 .page-footer p { text-align: center; }
 
 /* ==========================================================================

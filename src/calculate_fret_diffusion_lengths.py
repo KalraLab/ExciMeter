@@ -321,7 +321,7 @@ def process_single_pdb(
             )
             coupling_cm_minus_1 = coupling_joules * (5.03e22)
 
-            # Metrics retained from the working Plexcal copy.
+            # Metrics retained from the working ExciMeter copy.
             lower_triangle = np.tril(
                 np.ones(coupling_cm_minus_1.shape, dtype=bool), k=-1
             )

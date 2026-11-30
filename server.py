@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 STATIC_ROOT = ROOT / "src"
+ASSET_ROOT = ROOT / "assets"
 MAX_STRUCTURE_UPLOAD_BYTES = 25 * 1024 * 1024
 COHERENT_PAIR_METRICS = (
     "diffusion_length_angstrom",
@@ -322,6 +323,36 @@ class PDBRequestHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         request = urlsplit(self.path)
+        if request.path.startswith("/assets/"):
+            requested_asset = (ASSET_ROOT / request.path.removeprefix("/assets/")).resolve()
+            try:
+                requested_asset.relative_to(ASSET_ROOT.resolve())
+            except ValueError:
+                self.send_json(404, {"error": "Asset not found."})
+                return
+            if not requested_asset.is_file():
+                self.send_json(404, {"error": "Asset not found."})
+                return
+            asset_bytes = requested_asset.read_bytes()
+            content_types = {
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".png": "image/png",
+                ".svg": "image/svg+xml",
+                ".gif": "image/gif",
+                ".webp": "image/webp",
+            }
+            self.send_response(200)
+            self.send_header(
+                "Content-Type",
+                content_types.get(requested_asset.suffix.lower(), "application/octet-stream"),
+            )
+            self.send_header("Content-Length", str(len(asset_bytes)))
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.end_headers()
+            self.wfile.write(asset_bytes)
+            return
+
         if request.path == "/api/status":
             self.send_json(
                 200,

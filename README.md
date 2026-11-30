@@ -1,13 +1,13 @@
 
-# Plexcal
+# ExciMeter
 ## Photoexcitation Energy-Transfer Diffusion Length Calculator
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm--Noncommercial-blue.svg)](https://polyformproject.org/licenses/noncommercial/1.0.0/)
-[![Documentation](https://img.shields.io/badge/docs-GitHub-brightgreen.svg)](https://github.com/dhanumjayareddybhavanam/Plexcal)
+[![Documentation](https://img.shields.io/badge/docs-GitHub-brightgreen.svg)](https://github.com/dhanumjayareddybhavanam/ExciMeter)
 [![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.23531409-blue.svg)](https://doi.org/10.5281/zenodo.24280420)
 
-Plexcal is a structure-aware scientific application for estimating Photoexcitation energy-transfer diffusion lengths using implemented Förster resonance energy transfer (FRET) and Dexter energy transfer (DET) models.
+ExciMeter is a structure-aware scientific application for estimating Photoexcitation energy-transfer diffusion lengths using implemented Förster resonance energy transfer (FRET) and Dexter energy transfer (DET) models.
 
 The application supports uploaded Protein Data Bank (PDB) files, structures identified by RCSB PDB IDs, and AlphaFold structure IDs. Molecular structures can be explored interactively using the PDBe Mol* viewer.
 
@@ -34,8 +34,8 @@ The application supports uploaded Protein Data Bank (PDB) files, structures iden
 Clone the repository and install the dependencies:
 
 ```bash
-git clone https://github.com/KalraLab/PLEXCAL.git
-cd PLEXCAL
+git clone https://github.com/KalraLab/ExciMeter.git
+cd ExciMeter
 
 python -m venv .venv
 ```
@@ -113,19 +113,19 @@ Consult the methods documentation before interpreting results or comparing struc
 
 ## Citation
 
-If you use Plexcal in research, please cite the specific software release used in your analysis.
+If you use ExciMeter in research, please cite the specific software release used in your analysis.
 
-**Software:** Plexcal: Structure-Aware Photoexcitation Energy-Transfer Diffusion lengths claculator in Protein system
+**Software:** ExciMeter: Structure-Aware Photoexcitation Energy-Transfer Diffusion lengths claculator in Protein system
 **Version:** v0.1.3  
 **DOI:** https://doi.org/10.5281/zenodo.24280420   
-**Repository:** https://github.com/KalraLab/PLEXCAL
+**Repository:** https://github.com/KalraLab/ExciMeter
 
 See `CITATION.cff` for machine-readable citation metadata.
 
 ## License
 
-Plexcal is distributed under the terms of the license provided in the [`LICENSE`](LICENSE) file. Consult that file for the permissions and restrictions that apply to use, modification, and redistribution.
+ExciMeter is distributed under the terms of the license provided in the [`LICENSE`](LICENSE) file. Consult that file for the permissions and restrictions that apply to use, modification, and redistribution.
 
 ## Version and Release History
 
-See [GitHub Releases](https://github.com/KalraLab/PLEXCAL/releases) for version history, release notes, and archived source snapshots.
+See [GitHub Releases](https://github.com/KalraLab/ExciMeter/releases) for version history, release notes, and archived source snapshots.
